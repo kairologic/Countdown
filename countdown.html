@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>55-Day Countdown</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+         display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; }
+  .timer { text-align:center; }
+  .label { font-size: 0.9rem; opacity: 0.75; letter-spacing: .06em; }
+  .digits { font-size: clamp(2rem, 6vw, 5rem); font-weight: 700; letter-spacing: .02em; }
+  .grid { display:grid; grid-template-columns: repeat(4, auto); gap: 1rem; align-items:end; }
+  .unit { text-align:center; }
+</style>
+</head>
+<body>
+  <div class="timer">
+    <div class="label">Countdown to 55 days from now</div>
+    <div class="grid" id="countdown">
+      <div class="unit"><div class="digits" id="dd">--</div><div>Days</div></div>
+      <div class="unit"><div class="digits" id="hh">--</div><div>Hours</div></div>
+      <div class="unit"><div class="digits" id="mm">--</div><div>Minutes</div></div>
+      <div class="unit"><div class="digits" id="ss">--</div><div>Seconds</div></div>
+    </div>
+    <div class="label" id="ends"></div>
+  </div>
+
+<script>
+// Target = 55 days from page load (your local time)
+const target = new Date(Date.now() + 55 * 24 * 60 * 60 * 1000);
+
+// If you prefer a fixed date/time instead, uncomment the next line and comment the line above.
+// const target = new Date("2026-04-27T21:27:43"); // Local time; adjust as needed.
+
+document.getElementById('ends').textContent = `Ends at: ${target.toLocaleString()}`;
+
+const dd = document.getElementById('dd');
+const hh = document.getElementById('hh');
+const mm = document.getElementById('mm');
+const ss = document.getElementById('ss');
+
+function tick() {
+  const now = new Date();
+  let diff = target - now;
+  if (diff < 0) diff = 0;
+
+  const sec = Math.floor(diff / 1000) % 60;
+  const min = Math.floor(diff / (1000 * 60)) % 60;
+  const hr  = Math.floor(diff / (1000 * 60 * 60)) % 24;
+  const day = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+  dd.textContent = String(day);
+  hh.textContent = String(hr).padStart(2, '0');
+  mm.textContent = String(min).padStart(2, '0');
+  ss.textContent = String(sec).padStart(2, '0');
+
+  if (diff === 0) clearInterval(timer);
+}
+
+tick();
+const timer = setInterval(tick, 1000);
+</script>
+</body>
+</html>
